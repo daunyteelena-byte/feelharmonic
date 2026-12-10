@@ -757,7 +757,7 @@
     "mail-date": "Data"
   },
 
-  "consent": {"text": "Naudojame slapukus, kad suprastume, kaip lankytojai randa mūsų renginius, ir galėtume rodyti tikslesnę reklamą „Facebook“ ir „Instagram“ tinkluose (Meta Pixel). Jie įjungiami tik jums sutikus.", "accept": "Sutinku", "decline": "Atsisakau", "settings": "Slapukų nustatymai"},
+  "consent": {"text": "Naudojame slapukus (Meta Pixel), kad galėtume rodyti tikslesnę reklamą. Įjungiami tik jums sutikus.", "accept": "Sutinku", "decline": "Atsisakau", "settings": "Slapukų nustatymai"},
   "footer": {
     "tour": "Keliaujanti koncertų bei meninių renginių įstaiga · Lietuvoje ir užsienyje",
     "photoCreditLabel": "Nuotraukų autoriai",

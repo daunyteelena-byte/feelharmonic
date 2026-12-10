@@ -757,7 +757,7 @@
     "mail-date": "Data"
   },
 
-  "consent": {"text": "Usiamo i cookie per capire come i visitatori trovano i nostri eventi e per mostrare pubblicità più pertinente su Facebook e Instagram (Meta Pixel). Vengono attivati solo con il tuo consenso.", "accept": "Accetto", "decline": "Rifiuto", "settings": "Impostazioni cookie"},
+  "consent": {"text": "Usiamo cookie (Meta Pixel) per mostrare pubblicità più pertinente. Solo con il tuo consenso.", "accept": "Accetto", "decline": "Rifiuto", "settings": "Impostazioni cookie"},
   "footer": {
     "tour": "Istituzione itinerante di concerti ed eventi artistici · in Lituania e all’estero",
     "photoCreditLabel": "Crediti fotografici",
