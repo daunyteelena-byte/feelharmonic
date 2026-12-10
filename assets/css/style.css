@@ -836,3 +836,12 @@ footer .fb-round:hover{border-color:var(--gold);background:rgba(206,142,52,.12)}
 .consent-open{display:block;width:100%;background:var(--teal-deep);border:0;border-top:1px solid rgba(255,255,255,.08);
   padding:10px 0 14px;font:inherit;font-size:12px;letter-spacing:.06em;color:rgba(255,255,255,.55);cursor:pointer;text-align:center}
 .consent-open:hover{color:var(--gold-lt)}
+
+/* labai siauri telefonai (iki 374 px): antraštė telpa į ekraną */
+@media(max-width:374px){
+  header .in{gap:8px}
+  .brand{gap:8px}
+  .brand svg{width:54px;height:54px;margin:-12px -6px -12px -8px}
+  .brand b{font-size:16px;letter-spacing:.06em}
+  .burger{width:40px;height:40px}
+}
