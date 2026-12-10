@@ -133,7 +133,8 @@ nav.main a{
 nav.main a:hover,nav.main a.is-active{color:var(--gold-lt);border-bottom-color:var(--gold-lt)}
 nav.main .btn{padding:9px 18px;font-size:12px}
 nav.main .btn:hover{border-bottom-color:var(--gold)}
-@media(min-width:1020px){nav.main{display:flex}}
+/* meniu mygtukas rodomas visada; plačiame ekrane antraštėje lieka tik „Susisiekti“ */
+@media(min-width:1020px){nav.main{display:flex}nav.main a:not(.btn){display:none}}
 
 /* burger */
 .burger{
@@ -147,7 +148,6 @@ nav.main .btn:hover{border-bottom-color:var(--gold)}
 .burger[aria-expanded="true"] span:nth-child(1){transform:translateY(5.4px) rotate(45deg)}
 .burger[aria-expanded="true"] span:nth-child(2){opacity:0}
 .burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-5.4px) rotate(-45deg)}
-@media(min-width:1020px){.burger{display:none}}
 
 .mobile-nav{
   position:fixed;inset:0;z-index:35;background:var(--teal);
@@ -178,7 +178,8 @@ nav.main .btn:hover{border-bottom-color:var(--gold)}
 .mobile-nav .btn{margin-bottom:12px;justify-content:center}
 .mobile-nav .btn::after{content:none}
 body.no-scroll{overflow:hidden}
-@media(min-width:1020px){.mobile-nav{display:none}}
+/* plačiame ekrane meniu sąrašas — siauras stulpelis centre */
+@media(min-width:1020px){.mobile-nav{padding-left:calc(50% - 260px);padding-right:calc(50% - 260px)}}
 
 /* ---------- hero ---------- */
 .hero{

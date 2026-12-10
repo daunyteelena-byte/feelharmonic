@@ -101,9 +101,6 @@ var CONFIG = {
       if (e.key === "Escape") closeMenu();
     });
 
-    window.addEventListener("resize", function () {
-      if (window.innerWidth >= 980) closeMenu();
-    });
   }
 
   /* ---------- kalbų sąrašas antraštėje: užsidaro spustelėjus šalia ar Escape ---------- */
