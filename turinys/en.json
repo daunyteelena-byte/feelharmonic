@@ -757,6 +757,7 @@
     "mail-date": "Date"
   },
 
+  "consent": {"text": "We use cookies to understand how visitors find our events and to show more relevant ads on Facebook and Instagram (Meta Pixel). They are only switched on with your consent.", "accept": "Accept", "decline": "Decline", "settings": "Cookie settings"},
   "footer": {
     "tour": "A touring concert and arts events organisation · in Lithuania and abroad",
     "photoCreditLabel": "Photo credits",

@@ -52,6 +52,9 @@ PERSONAL_EMAIL = "elena.daunyte@feelharmonic.lt"
 BANK_NAME = "Elena Daunytė"
 BANK_IBAN = "LT81 7300 0100 8950 9422"
 FACEBOOK = "https://www.facebook.com/profile.php?id=100090960240169"
+# Meta Pixel ID (iš Romo / Events Manager). Kol tuščias — jokio sekimo ir jokios
+# slapukų juostos. Įrašius ID, Pixel įsijungia TIK lankytojui paspaudus „Sutinku“.
+META_PIXEL = "2240779240156894"
 FB_ICON = ('<svg class="fb-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-7.5h2.6'
            'l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9'
            'v2.3H7.9v3h2.6V21z"/></svg>')
@@ -739,7 +742,7 @@ def upcoming(lang, c):
     for i in up:
         d = datetime.date.fromisoformat(i["date"])
         if i.get("link"):
-            act = '<a class="btn solid" href="%s" target="_blank" rel="noopener">%s</a>' % (
+            act = '<a class="btn solid ev-buy" href="%s" target="_blank" rel="noopener">%s</a>' % (
                 attr(i["link"]), (i.get("linkLabel") or {}).get(lang) or e["link"])
         else:
             act = '<a class="btn" href="#kontaktai">%s</a>' % e["ask"]
@@ -1265,8 +1268,27 @@ def page(lang, c):
         "" if "parama" in PASLEPTA else patreon(lang, c),
         cta(lang, c), contact(lang, c),
         footer(lang, c), jsonld(lang, c),
+        consent(lang, c),
         '\n<script src="%sassets/js/main.js?v=%s"></script>\n</body>\n</html>\n' % (BASE[lang], ver("assets/js/main.js")),
     ])
+
+
+def consent(lang, c):
+    """Slapukų sutikimo juosta + Meta Pixel ID. Nieko neišveda, kol META_PIXEL tuščias."""
+    if not META_PIXEL:
+        return ""
+    k = c["consent"]
+    return """
+<div class="consent" id="consent" role="dialog" aria-live="polite" hidden>
+  <p>%(text)s</p>
+  <div class="consent-btns">
+    <button type="button" class="btn" data-consent="no">%(decline)s</button>
+    <button type="button" class="btn solid" data-consent="yes">%(accept)s</button>
+  </div>
+</div>
+<button type="button" class="consent-open" data-consent-open>%(settings)s</button>
+<script>window.FH_PIXEL = "%(id)s";</script>
+""" % {"text": k["text"], "accept": k["accept"], "decline": k["decline"], "settings": k["settings"], "id": META_PIXEL}
 
 
 def sitemap():

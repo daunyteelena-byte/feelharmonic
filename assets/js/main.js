@@ -511,3 +511,45 @@ var CONFIG = {
       });
   });
 })();
+
+
+/* ---------- Slapukų sutikimas ir Meta Pixel ----------
+   Veikia tik jei build.py įrašė window.FH_PIXEL (META_PIXEL ne tuščias).
+   Pixel kraunamas TIK paspaudus „Sutinku“; pasirinkimas saugomas naršyklėje. */
+(function () {
+  "use strict";
+  var id = window.FH_PIXEL, box = document.getElementById("consent");
+  if (!id || !box) return;
+  var KEY = "fh-consent";
+  function get() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+  function set(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
+  var loaded = false;
+  function loadPixel() {
+    if (loaded) return; loaded = true;
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+    n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+    document,"script","https://connect.facebook.net/en_US/fbevents.js");
+    window.fbq("init", id);
+    window.fbq("track", "PageView");
+  }
+  if (get() === "yes") loadPixel();
+  else if (get() !== "no") box.hidden = false;
+  Array.prototype.forEach.call(box.querySelectorAll("[data-consent]"), function (b) {
+    b.addEventListener("click", function () {
+      var v = b.getAttribute("data-consent");
+      set(v); box.hidden = true;
+      if (v === "yes") loadPixel();
+      else if (loaded) location.reload(); // atšaukus sutikimą — perkrauti be Pixel
+    });
+  });
+  var open = document.querySelector("[data-consent-open]");
+  if (open) open.addEventListener("click", function () { box.hidden = false; });
+  // „Įsigyti bilietą“ paspaudimas → InitiateCheckout
+  Array.prototype.forEach.call(document.querySelectorAll(".ev-buy"), function (a) {
+    a.addEventListener("click", function () {
+      if (loaded && window.fbq) window.fbq("track", "InitiateCheckout", {content_name: a.closest("article") ? (a.closest("article").querySelector("h3") || {}).textContent : ""});
+    });
+  });
+})();
