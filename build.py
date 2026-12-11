@@ -733,6 +733,15 @@ def ev_date(e, i):
     return txt
 
 
+def extras(i, lang, cls):
+    """Papildomos nuorodos (straipsniai, interviu): "extra" gali būti vienas įrašas arba sąrašas."""
+    ex = i.get("extra") or []
+    if isinstance(ex, dict):
+        ex = [ex]
+    return "".join('\n          <a class="%s" href="%s" target="_blank" rel="noopener">%s</a>'
+                   % (cls, attr(x["url"]), x["label"][lang]) for x in ex)
+
+
 def upcoming(lang, c):
     up, _ = load_events()
     if not up:
@@ -746,9 +755,7 @@ def upcoming(lang, c):
                 attr(i["link"]), (i.get("linkLabel") or {}).get(lang) or e["link"])
         else:
             act = '<a class="btn" href="#kontaktai">%s</a>' % e["ask"]
-        if i.get("extra"):
-            act += '\n          <a class="more ev-extra" href="%s" target="_blank" rel="noopener">%s</a>' % (
-                attr(i["extra"]["url"]), i["extra"]["label"][lang])
+        act += extras(i, lang, "more ev-extra")
         place = i["place"][lang]
         # renginio plakatas: kompiuteryje tarp datos ir teksto, telefone virš teksto; paspaudus padidėja
         fig = photo(BASE[lang], i["img"], i["title"][lang], cls="shot ev-poster", pos=i.get("imgPos")) if i.get("img") else ""
@@ -806,11 +813,12 @@ def past_events(lang, c):
         <div class="tx">
           <p class="ev-meta">%(when)s%(place)s</p>
           <h3>%(title)s</h3>
-          <p>%(desc)s</p>%(video)s%(more)s
+          <p>%(desc)s</p>%(video)s%(extra)s%(more)s
         </div>
       </article>""" % {"fig": fig, "more": more_btn, "when": ev_date(e, i),
                        "place": (" · " + place) if place else "", "title": i["title"][lang],
-                       "desc": i["desc"][lang], "video": video})
+                       "desc": i["desc"][lang], "video": video,
+                       "extra": extras(i, lang, "more")})
     return """
 <!-- ---------- ĮVYKĘ RENGINIAI ---------- -->
 <section id="archyvas" class="band-cream">
