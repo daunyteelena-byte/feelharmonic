@@ -49,8 +49,8 @@ EMAIL = "info@feelharmonic.lt"
 # įkūrėjos asmeninis adresas — poraštės rekvizituose
 PERSONAL_EMAIL = "elena.daunyte@feelharmonic.lt"
 # Mokėjimo už knygelę rekvizitai — įrašomi į „Įsigyti knygelę“ laiško šabloną
-BANK_NAME = "Elena Daunytė"
-BANK_IBAN = "LT81 7300 0100 8950 9422"
+BANK_NAME = "VšĮ „FeelHarmonic“"
+BANK_IBAN = "LT39 7189 9000 1170 0974"
 FACEBOOK = "https://www.facebook.com/profile.php?id=100090960240169"
 # Meta Pixel ID (iš Romo / Events Manager). Kol tuščias — jokio sekimo ir jokios
 # slapukų juostos. Įrašius ID, Pixel įsijungia TIK lankytojui paspaudus „Sutinku“.
