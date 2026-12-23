@@ -161,10 +161,11 @@
           "Numero di copie: ",
           "Nome e cognome: ",
           "Indirizzo o armadietto postale (paštomatas) per la spedizione: ",
+          "(oppure scriva «Ritiro dall’autrice» – il libro sarà autografato)",
           "",
           "───────────── ✨ ─────────────",
           "",
-          "Importo: da 15 EUR a libro + spedizione",
+          "Importo: da 15 EUR a libro + 3 EUR di spedizione (nessuna spesa di spedizione con ritiro dall’autrice)",
           "Beneficiario: {name}",
           "Numero di conto (IBAN): {iban}",
           "Causale: Per il libro «33 įkvėpimai»"

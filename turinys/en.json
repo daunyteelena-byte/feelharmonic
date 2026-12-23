@@ -161,10 +161,11 @@
           "Number of copies: ",
           "Full name: ",
           "Address or parcel locker to send to: ",
+          "(or write “I will collect it from the author” – your copy will be signed)",
           "",
           "────────── ✨ ──────────",
           "",
-          "Amount: from 15 EUR per book + shipping",
+          "Amount: from 15 EUR per book + 3 EUR shipping (no shipping fee if collected from the author)",
           "Recipient: {name}",
           "Account no. (IBAN): {iban}",
           "Payment reference: For the book “33 įkvėpimai”"

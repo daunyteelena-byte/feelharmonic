@@ -161,10 +161,11 @@
           "Egzempliorių skaičius: ",
           "Vardas, pavardė: ",
           "Adresas arba paštomatas, į kurį siųsti: ",
+          "(arba parašykite „Atsiimsiu iš autorės“ – knygelė bus su parašu)",
           "",
           "───────── ✨ ─────────",
           "",
-          "Suma: nuo 15 Eur už knygelę + siuntimas",
+          "Suma: nuo 15 Eur už knygelę + 3 Eur siuntimas (atsiimant iš autorės siuntimo mokėti nereikia)",
           "Gavėjas: {name}",
           "Sąskaitos nr.: {iban}",
           "Mokėjimo paskirtis: Už knygą „33 įkvėpimai“"
