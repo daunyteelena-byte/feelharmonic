@@ -1,0 +1,81 @@
+<!doctype html>
+<!-- Rankomis kuriamas puslapis (build.py jo neperrašo). Rekvizitai turi sutapti su build.py BANK_NAME / BANK_IBAN. -->
+<html lang="lt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Knygelė „33 įkvėpimai“ – apmokėjimas | FeelHarmonic</title>
+<meta name="description" content="Elenos Daunytės knygelės „33 įkvėpimai“ apmokėjimas pavedimu.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0B3C41">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&family=Playfair+Display:wght@500&display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#FCFAF4;color:#16292B;font:400 17px/1.5 "Jost",system-ui,Arial,sans-serif}
+main{max-width:480px;margin:0 auto;padding:18px 16px 36px}
+.top{display:flex;gap:16px;align-items:center}
+.top img{width:112px;height:112px;object-fit:cover;border-radius:10px;flex:none}
+h1{font:500 27px/1.15 "Playfair Display",Georgia,serif;margin:0}
+.by{color:#5A6E71;margin:4px 0 0}
+.price{font:500 30px/1.1 "Playfair Display",Georgia,serif;color:#0B3C41;margin:8px 0 0}
+.how{margin:20px 0 12px}
+dl{margin:0;border:1px solid #D9D0BE;border-radius:12px;background:#fff}
+.row{display:flex;align-items:center;gap:8px;padding:11px 10px 11px 12px}
+.row+.row{border-top:1px solid #E7E0D2}
+.row div{flex:1;min-width:0}
+dt{font-size:14px;color:#5A6E71}
+dd{margin:0;font-size:16px;font-weight:500;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all}
+button{flex:none;width:100px;padding:0;min-height:44px;border:0;border-radius:8px;background:#0B3C41;color:#fff;font:500 16px "Jost",system-ui,Arial,sans-serif;cursor:pointer}
+button.ok{background:#3D6B4A}
+button:focus-visible{outline:3px solid #CE8E34;outline-offset:2px}
+.note{margin:14px 0 0;color:#5A6E71;font-size:16px}
+.home{display:inline-block;margin-top:22px;color:#0B3C41}
+</style>
+</head>
+<body>
+<main>
+  <div class="top">
+    <img src="../assets/img/knygele-33-ikvepimai.jpg" alt="Knygelė „33 įkvėpimai“" title="Nuotr. Gintaras Jonaitis">
+    <div>
+      <h1>„33 įkvėpimai“</h1>
+      <p class="by">Elena Daunytė</p>
+      <p class="price">15 eurų</p>
+    </div>
+  </div>
+  <p class="how">Nukopijuokite duomenis, atsidarykite savo banko programėlę ir atlikite pavedimą.</p>
+  <dl>
+    <div class="row"><div><dt>Gavėjas</dt><dd>VšĮ „FeelHarmonic“</dd></div><button type="button" data-copy="VšĮ FeelHarmonic" aria-label="Kopijuoti gavėją">Kopijuoti</button></div>
+    <div class="row"><div><dt>Sąskaita</dt><dd style="word-spacing:-.15em">LT39 7189 9000 1170 0974</dd></div><button type="button" data-copy="LT397189900011700974" aria-label="Kopijuoti sąskaitą">Kopijuoti</button></div>
+    <div class="row"><div><dt>Suma</dt><dd>15,00 Eur</dd></div><button type="button" data-copy="15" aria-label="Kopijuoti sumą">Kopijuoti</button></div>
+    <div class="row"><div><dt>Paskirtis</dt><dd>Už knygą „33 įkvėpimai“</dd></div><button type="button" data-copy="Už knygą 33 įkvėpimai" aria-label="Kopijuoti paskirtį">Kopijuoti</button></div>
+  </dl>
+  <p class="note">Perkate kelias? Po 15 eurų už kiekvieną.</p>
+  <a class="home" href="/">feelharmonic.lt</a>
+</main>
+<script>
+document.querySelectorAll("button[data-copy]").forEach(function (b) {
+  function done(ok) {
+    b.textContent = ok ? "Nukopijuota" : "Pažymėkite";
+    b.classList.toggle("ok", ok);
+    clearTimeout(b.t);
+    b.t = setTimeout(function () { b.textContent = "Kopijuoti"; b.classList.remove("ok"); }, 2500);
+  }
+  function old() {
+    var t = document.createElement("textarea"), ok = false;
+    t.value = b.dataset.copy; t.readOnly = true; t.style.cssText = "position:fixed;top:0;opacity:0";
+    document.body.appendChild(t); t.select(); t.setSelectionRange(0, 999);
+    try { ok = document.execCommand("copy"); } catch (e) {}
+    t.remove(); done(ok);
+  }
+  b.addEventListener("click", function () {
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(b.dataset.copy).then(function () { done(true); }, old);
+    else old();
+  });
+});
+</script>
+</body>
+</html>
